@@ -1,58 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
+<html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>好名堂</title>
-<style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#F6EFDD;color:#26221C;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
-  .box{text-align:center;padding:32px}
-  .seal{width:72px;height:72px;border-radius:50%;background:#A3402F;color:#F6EFDD;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-family:"Songti SC",serif;font-weight:900;font-size:38px}
-  h1{font-family:"Songti SC",serif;font-size:30px;letter-spacing:6px;margin:0 0 12px}
-  p{font-size:18px;color:#6B5E4F;margin:0 0 10px;line-height:1.7}
-  .sub{font-size:15px;color:#8A7A63}
-  a.retry{display:inline-block;margin-top:12px;font-size:17px;color:#A3402F;text-decoration:none;border-bottom:1px solid #A3402F;padding-bottom:2px}
-  .hidden{display:none}
-</style>
-</head>
-<body>
-<div class="box">
-  <div class="seal">名</div>
-  <h1>好名堂</h1>
-  <p id="st">正在打开…</p>
-  <p id="sub" class="sub hidden">链接是固定的，不用关页面，恢复后会自动打开。</p>
-  <a id="retry" class="retry hidden" href="">点这里重试</a>
-</div>
 <script>
-(function(){
-  var st = document.getElementById('st');
-  var sub = document.getElementById('sub');
-  var retry = document.getElementById('retry');
-  var extra = (location.search || '') + (location.hash || '');
-  var timer = null;
-  function go(target){
-    location.replace(target.replace(/\/+$/, '') + '/' + extra);
-  }
-  function fail(msg){
-    st.textContent = msg;
-    sub.classList.remove('hidden');
-    retry.classList.remove('hidden');
-    if(!timer){ timer = setInterval(function(){ if(window.__target) probe(window.__target); }, 4000); }
-  }
-  function probe(target){
-    window.__target = target;
-    retry.href = target.replace(/\/+$/, '') + '/' + extra;
-    fetch(target.replace(/\/+$/, '') + '/api/health?ts=' + Date.now(), {cache:'no-store', mode:'cors'})
-      .then(function(r){ return r.json(); })
-      .then(function(j){ if(j && j.ok){ clearInterval(timer); go(target); } else { fail('服务正在恢复，请稍等几秒…'); } })
-      .catch(function(){ fail('服务正在短暂恢复，请稍等几秒…'); });
-  }
-  fetch('./config.json?ts=' + Date.now(), {cache: 'no-store'})
-    .then(function(r){ return r.json(); })
-    .then(function(c){ if(c && c.target){ probe(c.target); } else { fail('服务准备中，请稍后重试'); } })
-    .catch(function(){ st.textContent = '服务暂时无法打开，请稍后重试或私信我们'; retry.classList.remove('hidden'); });
-})();
+location.replace('https://lucassong-mh.github.io/aihustle-h5/haomingtang/' + (location.search || '') + (location.hash || ''));
 </script>
-</body>
-</html>
+</head><body style="font-family:sans-serif;text-align:center;padding-top:20vh">
+<a href="https://lucassong-mh.github.io/aihustle-h5/haomingtang/">点这里打开好名堂</a>
+</body></html>
